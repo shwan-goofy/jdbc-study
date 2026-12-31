@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence" version="2.1">
+    <persistence-unit name="study">
+        <class>study.ch07.start.Member7</class>
+        <class>study.ch08.persistence.Member8</class>
+        <class>study.ch09.relation.Member9</class>
+        <class>study.ch09.relation.Team9</class>
+        <class>study.ch10.nplusone.Member10</class>
+        <class>study.ch10.nplusone.Team10</class>
+        <class>study.ch11.advanced.Member11</class>
+        <class>study.ch11.advanced.Team11</class>
+        <class>study.ch11.advanced.Delivery</class>
+        <class>study.ch11.advanced.Address</class>
+        <properties>
+            <property name="javax.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:h2:mem:ch7;DB_CLOSE_DELAY=-1"/>
+            <property name="javax.persistence.jdbc.user" value="sa"/>
+            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="create"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.generate_statistics" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

@@ -1,0 +1,14 @@
+# Gradle
+.gradle/
+build/
+
+# Eclipse / IDE
+bin/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# OS
+.DS_Store

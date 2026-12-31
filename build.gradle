@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = 'study.ch12.jvm.JvmDemo'
+}
+
+group = 'study'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Framework 4.2.0 (JdbcTemplate, PlatformTransactionManager, DataSource)
+    implementation platform('org.springframework:spring-framework-bom:4.2.0.RELEASE')
+    implementation 'org.springframework:spring-jdbc'
+    implementation 'org.springframework:spring-tx'
+    implementation 'org.springframework:spring-orm'
+    implementation 'org.springframework:spring-context'
+
+    // JPA (Hibernate)
+    implementation 'org.hibernate:hibernate-entitymanager:5.6.15.Final'
+
+    // Connection Pool
+    implementation 'com.zaxxer:HikariCP:4.0.3'
+
+    // Ch00: Public API JSON responses
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.2'
+
+    // Database
+    runtimeOnly 'com.h2database:h2:2.2.224'
+
+    // Test
+    testImplementation 'com.google.code.gson:gson:2.13.2'
+    testImplementation platform('org.junit:junit-bom:6.0.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation platform('org.springframework:spring-framework-bom:4.2.0.RELEASE')
+    testImplementation 'org.springframework:spring-test'
+    testImplementation 'org.springframework:spring-jdbc'
+    testImplementation 'org.springframework:spring-orm'
+}
+
+tasks.register('runCh00', JavaExec) {
+    group = 'application'
+    description = 'Run the Seoul public API lab'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'study.ch00.publicapi.AirQualityDemo'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+tasks.named('test') {
+    def seoulApiLive = providers.environmentVariable('SEOUL_API_LIVE').orElse('0')
+    inputs.property('seoulApiLive', seoulApiLive)
+    outputs.upToDateWhen { seoulApiLive.get() != '1' }
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}
